@@ -25,9 +25,13 @@ public class Main extends Application {
 		Menu menuData = new Menu("Data Master");
 		MenuItem miBarang = new MenuItem("Barang");
 		MenuItem miPegawai = new MenuItem("Pegawai"); // Tambah ini
-		MenuItem miCustomer = new MenuItem("Beli"); // Tambah ini
+		MenuItem miCustomer = new MenuItem("Customermd"); // Tambah ini
 		MenuItem miTransaksi = new MenuItem("Transaksi Kasir");
 
+		Menu menuLaporan = new Menu("Laporan"); // Menu Baru
+		MenuItem miLaporanJual = new MenuItem("Riwayat Penjualan");
+
+		miLaporanJual.setOnAction(e -> LaporanPenjualanView.show());
 		miBarang.setOnAction(e -> BarangCRUD.show());
 		miPegawai.setOnAction(e -> PegawaiCRUD.show()); // Aktifkan ini
 		miCustomer.setOnAction(e -> CustomerCRUD.show()); // Aktifkan ini
@@ -35,7 +39,8 @@ public class Main extends Application {
 		menuData.getItems().add(miTransaksi);
 		menuData.getItems().addAll(miBarang, miPegawai, miCustomer);
 		menuBar.getMenus().add(menuData);
-
+		menuLaporan.getItems().add(miLaporanJual);
+		menuBar.getMenus().add(menuLaporan);
 		root.setTop(menuBar);
 
 		// Menambahkan gambar Sbg Latar belakang
